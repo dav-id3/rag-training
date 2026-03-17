@@ -1,0 +1,4 @@
+.venv/
+*.env
+graph-rag/local_documents/*
+!graph-rag/local_documents/.gitkeep

@@ -1,0 +1,19 @@
+[project]
+name = "rag-training"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10.13"
+dependencies = [
+    "cryptography>=46.0.5",
+    "langchain>=1.2.12",
+    "langchain-community>=0.4.1",
+    "langchain-core>=1.2.19",
+    "langchain-experimental>=0.4.1",
+    "langchain-neo4j>=0.7.0",
+    "langchain-ollama>=1.0.1",
+    "langchain-openai>=1.1.11",
+    "langchain-text-splitters>=1.1.1",
+    "neo4j>=6.1.0",
+    "pypdf>=6.9.0",
+]

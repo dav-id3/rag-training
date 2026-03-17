@@ -1,0 +1,17 @@
+version: "3"
+
+services:
+  graph-rag: 
+    build:
+      context: .
+      dockerfile: ./images/graph-rag/Dockerfile
+    env_file: ./graph-rag/.env
+    networks:
+      - rag-training
+    command: bash
+    # command: uv run uvicorn app:app --host 0.0.0.0 --port 80 --reload
+    tty: true
+
+networks:
+  rag-training:
+    external: true
