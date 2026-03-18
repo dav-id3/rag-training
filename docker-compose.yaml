@@ -9,7 +9,16 @@ services:
     networks:
       - rag-training
     command: bash
-    # command: uv run uvicorn app:app --host 0.0.0.0 --port 80 --reload
+    tty: true
+  
+  sql-rag: 
+    build:
+      context: .
+      dockerfile: ./images/sql-rag/Dockerfile
+    env_file: ./sql-rag/.env
+    networks:
+      - rag-training
+    command: bash
     tty: true
 
 networks:

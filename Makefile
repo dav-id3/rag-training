@@ -1,4 +1,4 @@
-.PHONY: create-network neo4j-pull neo4j-run neo4j-exec ollama-pull ollama-run ollama-exec 
+.PHONY: create-network neo4j-pull neo4j-run neo4j-exec ollama-pull ollama-run ollama-exec postgres-pull postgres-run
 
 create-network:
 	docker network create rag-training --driver bridge
@@ -22,6 +22,15 @@ neo4j-exec:
 # :exit
 
 # localhost:7474でneo4jにアクセス
+
+postgres-pull:
+	docker image pull postgres:17.5
+
+postgres-run:
+	docker run --name rag_postgres -d -e POSTGRES_PASSWORD=postgres -p 15432:5432 \
+	--network rag-training \
+	-e POSTGRES_HOST=0.0.0.0 \
+	postgres
 
 ollama-pull:
 	docker pull ollama/ollama
